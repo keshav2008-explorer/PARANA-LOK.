@@ -1,6 +1,339 @@
-<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saat Gole Aur Ek Darwaza</title><style>
-*{box-sizing:border-box}body{margin:0;background:#141824;color:#f1e7d4;font:18px/1.75 Georgia,serif}header,main,footer{max-width:800px;margin:auto;padding:20px}header{border-bottom:1px solid #716043;display:flex;justify-content:space-between;align-items:center;gap:12px}button{background:#d5b36c;color:#171923;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}h1,h2{line-height:1.25;color:#e5c78a}img{max-width:100%;height:auto;border-radius:6px}.hero{text-align:center}.hero img{width:260px}.small{font:14px/1.5 system-ui;color:#c6b89f}li{margin:8px 0}a{color:#e5c78a}nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}article{max-width:680px;margin:auto}article p{white-space:pre-line}select{font:inherit;max-width:100%;padding:8px}body.light{background:#f8f2e5;color:#27231e}body.light h1,body.light h2,body.light a{color:#755323}body.light .small{color:#64594a}[hidden]{display:none!important}</style>
-<header><strong>Prana-Lok · Book 1</strong><button id="theme">Light / Dark</button></header><main>
-<section id="home" class="hero"><img src="cover.png" alt="Book cover"><h1>Saat Gole Aur Ek Darwaza</h1><p>Do Chaand Wali Duniya Ka Rahasya</p><p class="small">Written by Keshav Mishra</p><p class="small">Prana-Lok Ki Gatha · Free reading · Hinglish</p><button onclick="read(0)">Start Reading</button><h2>Contents</h2><ol id="toc" style="text-align:left"></ol><details><summary>Prana-Lok Map</summary><img src="map.png" alt="Prana-Lok map"></details></section>
-<section id="reader" hidden><nav><button onclick="home()">Book Home</button><select id="chapters" aria-label="Chapter"></select><button onclick="size(-2)">A−</button><button onclick="size(2)">A+</button></nav><article><div class="small" id="num"></div><h1 id="heading"></h1><div id="story"></div></article><nav><button id="prev">Previous</button><button id="next">Next Chapter</button></nav></section></main><footer class="small">Saat Gole Aur Ek Darwaza · Written by Keshav Mishra</footer><script>
-const data=[{"title": "Saat Adhoori Kahaniyan", "blocks": ["Har school ya college ke pehle saal mein jab naye chehre aate hain, toh unke", "kandhon par sirf kitaabon se bhare bag nahi hote—unke andar apne-apne", "gharon ki khamoshiyan, adhoori khwahishein aur anjaane dar bhi hote hain. Ye", "saat dost bhi kuch aise hi aaye the—alag-alag shehron se, alag-alag duniyaon", "se, aur shuru mein koi kisi ko jaanta tak nahi tha.", "Kabir Shekhawat ko dekh kar har kisi ko yahi lagta tha ki wo bahut serious", "aur thoda ghamandi ladka hai. Class mein jab teacher koi sawaal poochte, toh", "Kabir haath uthane se pehle kuch pal rukta, sochta, aur jab bolta toh poori class", "mein sannata chha jata. Par jo log use paas se jaante the, unhe pata tha ki ye", "seriousness koi dikhawa nahi thi. Kabir ghar ka sabse bada beta tha, aur", "bachpan se uske kaanon mein ek hi baat daali gayi thi—“Tumhe kabhi kamzor", "nahi padna hai, tumhe sabko sambhalna hai.” Isiliye har faisla lene se pehle wo", "sau baar sochta tha ki kahin uski galti se kisi aur ko nuksan na ho jaye. Ground", "par jab football ya kabaddi hota, toh wahi Kabir sabse aage khada ho kar ladta,", "chahe ghutne chhil jayein ya saans phool jaye—kyunki haar manna usne kabhi", "seekha hi nahi tha.", "Uske bilkul ulta Vedant Mishra tha. Vedant ko chaar deewaron ke beech", "ghutan hoti thi. Uska bachpan ek aise ghar mein beeta tha jahan har cheez", "ghadi ki suiyon aur sakht niyamon se chalti thi—kab uthna hai, kitna bolna hai,", "kya banna hai. Us kaid se bhaagne ke liye Vedant ne khule aasmaan, pedon aur", "pahadon ko apna ghar bana liya tha. College mein bhi wo class ki aakhri bench", "par baith kar khidki se bahar dekhta rehta, aur jaise hi ghanti bajti, seedha", "college ke peeche wale ghane pedon ke neeche chala jata. Baarish mein", "bheegna, nadi kinare baith kar paani ki awaaz sunna uska sukoon tha. Aur", "sabse ajeeb baat ye thi ki jahan insaanon ki bheed mein wo khoya-khoya rehta,", "wahi anjaan junglon aur pagdandiyon par uska dimaag ek compass ki tarah", "chalta tha—ek baar jis raaste par chal diya, use aankh band karke bhi wapas", "dhoondh leta tha.", "Arjun pehle hi hafte mein poore campus mein mashhoor ho gaya tha.", "Doosre hi din usne computer lab ka wo purana system theek kar diya tha jise", "khud professor ne “dead” keh kar kone mein rakhwa diya tha. Arjun machines", "se aise baat karta tha jaise wo jeeti-jaagti insaan hon. Coding uske liye koi", "subject nahi, ek khel tha. Uske bag mein kitaabon se zyada taar, screwdriver,", "soldering iron aur chhoti-chhoti tooti hui devices rehti thi. Par kisi ko ye nahi", "pata tha ki Arjun ko machines se itna pyaar kyun tha—bachpan mein apne ghar", "ke roz-roz ke jhagdon aur tootte rishton ko dekh kar usne maan liya tha ki", "insaanon par bharosa karna mushkil hai, par ek tooti hui machine ko sahi taar", "jod kar hamesha theek kiya ja sakta hai.", "Reyansh ka aana bhi sabko yaad tha. Pehle hafte mein hi kuch senior", "ladkon ne canteen ke peeche ek chhote ladke ko gher kar uska bag chheena tha.", "Reyansh bina kuch bole bas unke beech aa kar khada ho gaya tha. Na koi haath", "utha, na koi gaali chali—bas Reyansh ka chauda seena aur uski aankhon ka wo", "shaant gussa dekh kar seniors peeche hat gaye. Us din se poora group use apna", "“rakshak” maanne laga. Par raat ke andhere mein jab Reyansh akela hota, toh", "use khud apni taakat se dar lagta tha—use hamesha ye khauf rehta ki kahin", "uske gusse se kisi apne ko chot na lag jaye.", "Aarav kisi aur hi sadi ka insaan lagta tha. Chashme ke peeche chhupi uski", "aankhein hamesha purani kitaabon ke peele panno mein uljhi rehti thi. Asal", "duniya ki tezi, shor aur dikhawe ke beech wo khud ko bahut chhota aur bekaar", "mehsoos karta tha. Library ke sabse peeche wale kone mein, jahan dhul aur", "purane kagazon ki mehak hoti thi, wahan Aarav khud ko mehfooz samajhta", "tha.  Purane  rajaon  ki  kahaniyan,  khoi  hui  sabhyataein  aur  bhooli  hui", "bhashayein uske sacche dost the. Baaki sab uska mazaak udate ki “Tu galti se", "is century mein paida ho gaya hai,” aur Aarav bas halke se muskura deta.", "Ananya Sen medical wing se thi, par poore group ki jaan thi. Uski hasi itni", "khuli aur saaf thi ki kisi ka bhi bhaari mood pal bhar mein halka kar de. Par", "uski is hasi ke peeche ek purana dard chhupa tha—bachpan mein usne apni", "chhoti behen ko ek bimari mein khoya tha kyunki sahi waqt par ilaaj nahi mil", "paya tha. Us din se Ananya ne khud se vaada kiya tha ki uske rehte kisi apne", "ko kuch nahi hoga. Jab kisi ko chot lagti, bukhaar hota ya koi gir padta, toh", "uski hasi gayab ho jati—haath ekdum sthir ho jate, awaaz shaant, aur aankhon", "mein ek ajeeb si zid aa jati, jaise wo dard se seedha lad rahi ho.", "Aur phir thi Meera Vardhan. Meera ko samajhna kisi paheli se kam nahi", "tha. Wo bahut kam bolti thi, par jab bolti toh aisi baat kehti ki sab hairaan reh", "jate. Bachpan se hi akele rehne ki wajah se usne logon ke chehron, unki", "aankhon ki harkaton aur kamre ki khamoshi ko padhna seekh liya tha. Kaun", "jhooth bol raha hai, kaun muskura kar apna dard chhupa raha hai, ya kis kamre", "mein kal se aaj kya badla hai—Meera ko bina bataye sab dikh jata tha. Par apni", "is khasiyat se wo aksar andar hi andar thak jati thi, kyunki doosron ka dard", "mehsoos karte-karte wo khud bhaari ho jati thi.", "In saaton ki dosti kisi ek bade hadse se nahi bani thi, balki roz ki chhoti-", "chhoti khamoshiyon aur aadat se buni gayi thi. Kabhi canteen mein paise kam", "padte toh Reyansh bina jataye sabka bill bhar deta. Kabhi exam ki raat Arjun", "jaag kar sabke liye notes scan karta aur sabke hang hote phone theek karta.", "Kabhi  jab  Kabir  zimmedariyon  ke  bojh  se  chup  ho  jata,  toh  Vedant  use", "zabardasti college ke peeche wale us sunsaan talab par le jata, jahan sirf paani", "ki lehrein aur dhoobta suraj hota. Ananya jab Kabir ke chhile hue ghutno par", "patti bandhti, toh daantti bhi—“Tu har baar sabke aage kyun khada ho jata hai", "Kabir? Tera dard kisi ko dikhta nahi hai kya?”", "Dheere-dheere ye saat log ek doosre ki aadat ban gaye. Subah aate hi pehle", "ek doosre ko dhoondhte, aur shaam ke paanch baje library ke bahar wali chhoti", "si chai ki dukaan par milna unka likha hua niyam tha. Chai wale bhaiya (Raghav) bhi ab", "unhe bina puche pehchan lete the—ek bina cheeni ki kadak chai Kabir ke liye,", "ek adrak-tulsi wali Ananya ke liye, aur baaki paanch meethi chai."]}, {"title": "Chai ki Dukaan aur Purani Kitaab", "blocks": ["Us hafte bhi sab kuch aisa hi normal chal raha tha, par kahin door, kisi anjaan", "aur thandi duniya ke andhere mein koi jaag chuka tha.", "Somvaar ko Vedant bol raha tha ki is weekend par sheher se door kahin", "chalte hain, jahan mobile network bhi na aaye. Mangalvaar ko Arjun ek chhota", "sa yantra bana kar laya jo table se chai ka cup utha raha tha, aur Reyansh usse", "darne ka natak karke bhaag raha tha ki “Ye kal ko hum par hi hamla kar dega!”", "Budhvaar ko Ananya ne sabko daanta ki sab paani kam peete hain, aur sabne", "chup-chaap paani piya jaise chhote bachche hon.", "Par Guruvaar ki shaam kuch badal gaya.", "Sab chai ki dukaan par baithe the, tabhi Meera achanak ruk gayi. Usne apna", "cup neeche rakha aur library ki purani eent wali deewar ki taraf dekha. Hawa", "bilkul shaant thi, phir bhi Meera ko laga jaise kisi ne uski gardan ke peeche", "barf jaisi thandi saans chhodi ho.", "“Aaj college mein kuch alag sa lag raha hai,” Meera ne bahut dheere se", "kaha. “Jaise hawa bhaari ho gayi ho... jaise koi bahut paas se, kisi parde ke", "peeche se humein dekh raha ho.”", "Reyansh ne has kar kaha, “Tu phir shuru ho gayi Meera, ye subah ki class", "ka asar hai.” Sab has diye, siwaye Kabir ke. Kabir ne Meera ki aankhon mein", "dekha—wahan mazaak nahi tha, wahan ek ajeeb si bechaini thi.", "Chai wale bhaiya (Raghav), jo door khade bartan saaf kar rahe the, unke haath ek pal", "ke liye ruk gaye. Unhone badi gehri nazron se library ki us deewar ko dekha,", "aur phir un saaton bachchon ko. Unki aankhon mein ek purana dard aur khauf", "ubhar aaya, par wo kuch bole nahi.", "Agle din, Shukravaar ki shaam ko, jab Aarav chai ki dukaan par aaya toh", "wo kuch khoya-khoya lag raha tha. Uske haath mein ek bahut purani, moti", "kitaab thi. Uska chamde ka cover kinaron se phata hua tha, par uspar ek bhi", "dhul ka kan nahi tha—jaise kisi ne use abhi-abhi saaf karke rakha ho.", "“Ye kahan se utha laya tu?” Arjun ne pucha.", "Aarav ne kitaab ko table par rakha. “Library ki sabse peeche wali almari ke", "neeche dabi mili. Ispar na koi library ka stamp hai, na kisi likhne wale ka", "naam.”", "Jaise hi Aarav ne pehla panna khola, sabki nazrein wahi jam gayin. Pehle", "panne par gehri kaali syahi se saat gole bane hue the—ek bade gole ke andar", "saat chhote gole, jo ek doosre ko chhoo rahe the. Aur unke neeche ek aisi", "purani bhasha mein kuch likha tha jo Aarav ne pehle kabhi nahi dekhi thi, phir", "bhi un aksharon ko dekhte hi uske dil ki dhadkan tez ho gayi.", "Us poori shaam kisi ne chai ka cup nahi uthaya. Chai thandi hoti rahi, aur", "kitaab table par khuli rakhi rahi—jaise un saaton ke beech koi aathva insaan", "baitha ho, jo khamosh reh kar unhe kisi aane wale toofan ki khabar de raha ho."]}, {"title": "Talab ka Saya aur Kaala Darwaza", "blocks": ["Shanivaar ki subah college mein hamesha halki hoti thi—sirf do classes aur", "phir chhutti. Par us Shanivaar ki hawa mein kuch ajeeb si nami thi, jabki", "aasmaan ekdum saaf aur neela tha. Vedant ke kehne par saaton ne class chhod", "kar college ke peeche wale us purane, sunsaan talab par jaane ka faisla kiya", "jahan koi nahi aata tha.", "Subah das baje tak saaton gate ke paas ikatthe ho gaye. Kabir apni wahi", "purani cap pehne hue tha; Reyansh ne ek bade bag mein bina bataye sabke liye", "paani ki bottles aur kuch snacks rakh liye the; Ananya ke paas apna chhota", "first-aid kit aur ek extra dupatta tha; aur Arjun apne phone aur ek chhote digital", "compass ko ghoomate hue pareshan dikh raha tha.", "“Yaar, ye ajeeb hai,” Arjun ne compass ki screen dikhate hue kaha. “Kal", "raat se iski needle ek jagah tik hi nahi rahi. Aisa lag raha hai jaise college ke", "peeche koi bahut bada magnetic field ban gaya ho.”", "Raaste bhar Aarav us purani kitaab ko seene se lagaye chalta raha. Kabir ne", "dekha ki Aarav ki aankhein laal aur thaki hui lag rahi thi. “Tu raat ko theek se", "soya nahi kya?” Kabir ne dheere se pucha.", "Aarav ne feeki muskaan ke saath kaha, “Soya tha bhai, par sapne mein wahi", "saat gole ghoomte rahe. Aisa lag raha hai jaise main is kitaab ko nahi padh", "raha, ye kitaab mujhe padh rahi hai.”", "Ye sunte hi Meera ke kadam ek pal ke liye ruk gaye. Usne Aarav ko", "ghooma kar dekha. Kal Aarav ne kisi ko bataya nahi tha ki kitaab mein saat", "gole bane hain—sabne sirf door se dekha tha. Phir Aarav ko sapne mein wahi", "gole kaise dikhe? Meera ke andar ek thandi si lehar daud gayi.", "Talab ke kinare pahunch kar sab purane bargad ke ped ke neeche zameen", "par baith gaye. Vedant ne zameen par haath phera aur bola, “Yahan baithna safe", "hai, mitti sukhi hai.” Reyansh aur Vedant paani mein chhote patthar phenkne", "lage, Ananya aur Meera kisi purani baat par dheere-dheere hasne lagin, aur", "Kabir Aarav ke paas baith gaya.", "Tabhi Aarav ne kitaab ka agla panna palta. Kal tak jo panna aapas mein", "chipka hua tha, aaj wo apne aap khul gaya tha. Us panne par koi akshar nahi", "the, sirf ek tasveer thi—ek kaale darwaze ki tasveer, jiske beech mein wahi saat", "gole bane the. Aur tasveer ke neeche ek chhoti si line likhi thi, jise padhte hi", "Aarav ka chehra ekdum safed pad gaya.", "“Kya likha hai Aarav?” Kabir ne uske kandhe par haath rakh kar pucha.", "Aarav ke honth kaanp rahe the. Usne itne dheere se padha ki awaaz sirf un", "saaton tak hi rahi:", "“Darwaza tabhi aakaar lega, jab saaton ek hi pal mein uske", "baare mein sochenge—chahe wo saamne na ho.”", "Us ek pal mein, jaise hi sabne us tasveer ko dekha aur us kaale darwaze ke", "baare mein socha—duniya ruk gayi. Pedon ke patte hilna band ho gaye. Talab", "ka paani bilkul shaant ho gaya, jaise kisi ne use sheeshe ki tarah jama diya ho.", "Door se aane wali chidiyon ki awaaz aur hawa ki sarsarahat ekdum gayab ho", "gayi—jaise kisi ne poori duniya ka volume zero kar diya ho.", "“Tum logon ko bhi lag raha hai kya?” Vedant ki awaaz kaanp rahi thi.", "Kisi ne jawab nahi diya, kyunki sabko mehsoos ho raha tha. Unse kuch hi", "kadam door, talab ke kinare wali geeli mitti par ek saya ban raha tha. Wahan", "aas-paas koi deewar nahi thi, koi darwaza nahi tha—sirf ped the. Par zameen", "par jo saya tha, wo kisi ped ka nahi tha. Wo ek lamba, seedha, aur gehra kaala", "darwaze ka saya tha.", "Reyansh aadat ke mutabik sabse aage badhne laga, par Kabir ne uska baazu", "kas ke pakad liya. “Ruk ja Reyansh! Bina soche aage mat badh.”", "Meera apni saans roke us saye ko dekh rahi thi. Uski aankhon mein darr ke", "aansu aa gaye. “Ye hil raha hai Kabir... bahut dheere, jaise iske peeche koi", "khada ho, aur saans le raha ho.”", "Arjun ne jaise hi apni device us saye ki taraf ki, uski screen ek pal ke liye", "kaali pad gayi aur uspar wahi saat gole chamakne lage. Arjun ke haath kaanp", "gaye—“Ye impossible hai, meri device mein aisa koi program hai hi nahi!”", "Vedant ne jhuk kar geeli mitti ko chhua aur dheere se bola, “Mitti par koi", "pair ke nishan nahi hain. Ye cheez chal kar nahi aayi... ye yahi bani hai.”", "Aur phir, achanak kisi ne hawa ko phir se chala diya. Patte khadkhadaye,", "paani mein lehrein uthin, aur wo kaala saya dheere-dheere mitti mein ghul kar", "gayab ho gaya.", "Saaton wahan pathar ki tarah khade rahe. Unhe pehli baar wo darr laga tha", "jo bachpan ke andhere mein lagta hai—ek aisa darr jiska koi ilaaj Ananya ke", "bag mein nahi tha, aur jisse Reyansh lad nahi sakta tha. Wapas lautte waqt kisi", "ne ek shabd nahi kaha. Meera chalte-chalte Kabir ke paas aayi aur dheere se", "boli:", "“Hum wapas toh aa gaye hain Kabir... par mujhe lag raha hai hum kuch", "apne saath le aaye hain.”", "Us raat saaton apne-apne gharon mein the, par koi so nahi paya. Kabir", "chhat ko ghoorta raha—use leader hone ke bojh se dar lag raha tha. Meera", "poori raat jaagti rahi, kyunki uske band kamre ke darwaze ke neeche se ek", "halki si neeli-kaali roshni andar aa rahi thi. Aarav jab bhi aankhein band karta,", "use lagta koi purani bhasha mein uska naam pukar raha hai. Ananya ne raat ke", "do baje uth kar apna first-aid kit khola aur usmein wo saari dawaiyan rakh li jo", "ek chhote hospital mein hoti hain.", "Agle din, Ravivaar ki subah, bina kisi ke bulaye saaton usi chai ki dukaan", "par ikatthe ho gaye. Kabir ne sabki taraf dekha aur shaant par mazboot awaaz", "mein kaha, “Wo darwaza humein dhoondh raha hai. Agar hum bhaagenge, toh", "wo humein akele-akele pakdega. Isse achha hai hum saaton ek saath uske", "saamne khade hon.”", "Andhera ghirte hi wo library ke peeche wali usi purani deewar ke saamne", "khade the. Jaise hi saaton ne ek doosre ka haath pakda, deewar par pehle saya", "bana, phir gole chamke, aur dheere-dheere wahi kaala darwaza asal mein", "saamne aa gaya—thanda, purana, aur khamosh. Kabir ne kaha, “Ek niyam yaad", "rakhna—andar jo bhi ho, koi kisi ka haath nahi chhodega.” Saaton ne ek saath", "saat golon par haath rakha, darwaza khula, aur wo do chaand wali duniya mein", "kadam rakh gaye."]}, {"title": "25 Saal Pehle: Prana-Lok ka Itihaas", "blocks": ["25 Saal Pehle — Ek Bhoola Hua Safar", "Ye kahani sirf in saaton ki nahi thi. Inse theek 25 saal pehle, jab dono chaand", "ek hi seedh mein aaye the, tab bhi is college ke saat dost is darwaze ke andar", "aaye the.", "Tab is duniya—jise purane granthon mein “Prana-Lok” (Srot ki Duniya)", "kaha jata hai—ki haalat aisi nahi thi. Hazaron saal pehle, jab Prithvi par lalach", "aur shor badhne laga, toh yahan ke purane gyaniyon ne dono duniyaon ke", "beech ek Adrishya Parda (Veil) khada kar diya tha, aur is duniya ko zinda", "rakhne ke liye pahad ki choti par “Hriday-Stambh” (The Heart Tower) banaya", "tha—jo dono chaand ki roshni aur neeli nadi ke paani se urja bana kar poori", "duniya ko saans deta tha.", "25 saal pehle jab wo purane saat dost andar aaye, toh unhone ek swarg", "dekha tha. Aasmaan ke dono chaand poori roshni barsate the, pedon ke patte", "sunehri chamak chhodte the, aur Neel-Jal Nadi ka paani sangeet ki tarah behta", "tha.", "Shuru ke kuch ghanton tak un saaton ne is duniya ko kisi khwab ki tarah", "explore kiya. Unhone purani haveli ke khandaharon mein khoj ki, jungle ke", "chamakte phoolon ko dekha, aur nadi ke kinare baith kar apne sapne bunte", "rahe.", "Par unmein ek kami thi—unke beech bharosa nahi, balki ego aur swarth", "chhupa tha.", "Jab unhe pata chala ki is duniya mein waqt alag chalta hai aur wapsi ka", "darwaza sirf kuch hi der ke liye khula rehta hai, toh unke beech behas chhid", "gayi. Group ke do sabse tez ladkon mein is baat ko lekar ego clash ho gaya ki", "leader kaun banega aur kya unhe is duniya ke chamakte crystals apne saath", "Prithvi par le jaane chahiye ya nahi.", "Lalch mein aakar ek dost ne Hriday-Stambh ke mukhya crystal ko chhoone", "ki koshish ki—aur usi pal ek bhaari dhamaka hua. Crystal mein ek kaali darar", "pad gayi, aasmaan ka rang badalne laga, aur zameen kaanpne lagi.", "Jaise hi khatra saamne aaya, un saaton ki dosti ek pal mein toot gayi. Koi", "kisi ke liye nahi ruka. Sab apni-apni jaan bacha kar wapsi ke darwaze ki taraf", "bhaage. Darwaza tezi se band ho raha tha. Chhah dost ek doosre ko dhakka", "dete hue darwaze ke paar nikal gaye—par peeche mud kar dekha toh unka", "saatva dost ek tooti hui shila ke neeche dabe pair ke saath unhe pukar raha tha.", "“Haath do! Mujhe mat chhodo!” uski cheekh goonji.", "Par khauf aur swarth ne baaki chhah doston ke kadam rok liye. Kisi ne", "peeche mud kar haath nahi badhaya, aur patthar ka darwaza ek bhaari aahat ke", "saath hamesha ke liye band ho gaya.", "Bahar aakar un chhah doston ne is ghatna ko ek bura sapna maan kar", "chhupa liya aur apni-apni zindagi mein aage badh gaye—siwaye ek ke, jo us", "pachtave mein wahi college ke bahar reh gaya.", "Par andar, andhere aur tanhai se bhari us beemar duniya mein, us saatvein", "dost ka kya hua—kisi ko nahi pata tha. Na uska naam kisi kitaab mein bacha,", "na uska chehra kisi ko yaad raha... bas Prana-Lok ke andhere mein ek aisi", "shakti jaag gayi jo ab kisi bhi naye aane wale ko zinda wapas nahi jaane dena", "chahti thi."]}, {"title": "Niyam, Shaktiyan aur Teen Chabiyan", "blocks": ["Kaale darwaze ke paar kadam rakhte hi unhe aisa laga jaise unke pairon ke", "neeche se zameen badal gayi ho. Peeche library ki purani eent wali deewar thi,", "aur aage Prana-Lok—ek aisi duniya jo kisi purani painting jaisi khoobsurat toh", "thi, par ek gehri udaasi aur thakan mein doobi hui thi.", "Aasmaan gehra neela aur baingani tha, jahan do chaand chamak rahe the—", "ek bada aur safed, aur doosra chhota, halki neeli roshni chhodta hua. Hawa", "thandi thi, par usmein koi aahat nahi thi.", "Arjun ne apna phone aur torch on karne ki koshish ki, par dono screens", "ekdum kaali pad gayin. Vedant ne lighter jalana chaha, par chingari tak nahi", "nikli.", "“Yahan hamari duniya ki bijli aur aag kaam nahi karegi,” Aarav ne purani", "kitaab ke panno ko palat-te hue kaha. “Is duniya ke apne teen sakht niyam", "hain.”", "Saaton ek ghere mein khade ho gaye aur Aarav ne kitaab mein likhe Prana-", "Lok ke niyam padh kar sunaye:", "•", "1. Urja ka Niyam: Yahan koi machine ya aag nahi chalti—har cheez sirf", "Neel-Jal (glowing river water) aur dono chaand ki roshni se chalti hai.", "•", "2. Sankalp ka Niyam: Is duniya ki mitti aur hawa dil ke iraadon ko", "pehchanti hai. Agar dil mein swarth ya jhooth ho, toh raaste khud band ho", "jate hain.", "•", "3. Waqt ka Niyam: Yahan ke teen ghante, hamari duniya ke ek pal ke", "barabar hain. Par agar pahad ke upar khada Hriday-Stambh bujh gaya, toh", "waqt hamesha ke liye tham jayega.", "Jaise hi Aarav ne ye padha, un saaton ne apne andar ek ajeeb si garmi aur", "urja  mehsoos  ki—jaise  Prana-Lok  ki  hawa  ne  unki  asal  khasiyat  ko  ek", "supernatural shakti mein badal diya ho:", "•", "Kabir ki aankhon mein ek halki sunehri chamak aayi—use andhere mein", "bhi door tak saaf dikhne laga, aur uski awaaz mein ek aisi goonj thi jo", "sabke dar ko shaant kar rahi thi (Drishti & Sankalp).", "•", "Vedant ne jab nangi zameen par pair rakha, toh use pedon ki jadon aur", "hawa ki sarsarahat kisi bhasha ki tarah samajh aane lagi (Prakriti-", "Samvaad).", "•", "Arjun ki ungliyon ke beech neeli chingariyan nacchne lagin—wo Neel-Jal", "ki urja ko bina kisi taar ke mehsoos kar sakta tha (Urja-Sanchar).", "•", "Reyansh ne jab apni mutthi bheenchi, toh uske haathon ki chamdi par", "patthar jaisi ek neeli dhaal ubhar aayi (Vajra-Deh).", "•", "Aarav ne paas pade ek purane patthar ko chhua, toh uski aankhon ke", "saamne us patthar par beeti purani yaadein chalne lagin (Smriti-Pathan).", "•", "Ananya ki hatheliyon mein ek thandi, hari-neeli roshni jaag uthi (Prana-", "Sparsh).", "•", "Aur Meera ko andhere ke aar-paar chhupe har saye aur mayajaal ki asliyat", "dikhne lagi (Antar-Drishti).", "Neel-Jal Nadi ke kinare aage badhte hue unhe ek vishal, kai (moss) se dhaki", "patthar ki moorti mili—Smriti-Shila (The Ancient Stone Guardian), jo aadhi", "zameen mein dhansi hui thi. Uske seene par neeli lakirein bani thin jo bujh", "chuki thin.", "Arjun aage badha, usne nadi se thoda Neel-Jal apni hatheli mein liya aur", "apni Urja-Sanchar shakti se us moorti ke seene ko chhua. Ek tez neeli roshni", "daudi, aur bhaari patthar ki aahat ke saath moorti ki aankhein khul gayin. Usne", "zameen par chamakti rekhaon se ek naksha banaya, jise Aarav ne chhoo kar", "apni Smriti-Pathan shakti se padha:", "“Hriday-Stambh ka main darwaza band hai,” Aarav ki awaaz gambhir thi.", "“Use kholne ke liye teen purani chabiyan (crystals) chahiye—pehli Purab ke", "Jungle mein, doosri Doobi Hui Purani Haveli mein, aur teesri Andheri Gufa", "mein. Aur hamare paas sirf teen ghante hain.”", "Kabir ne sabke chehre dekhe. Unke beech koi behes nahi hui, koi ego nahi", "aaya—bas ek khamosh samajh thi. “Ek saath jayenge toh waqt khatam ho", "jayega,” Kabir ne kaha. “Humein teen teams mein batna hoga, par hamara", "bharosa ek hi rahega.”", "•", "Team 1 (Purab ka Jungle): Vedant aur Reyansh", "•", "Team 2 (Purani Haveli): Arjun aur Aarav", "•", "Team 3 (Andheri Gufa): Kabir, Ananya aur Meera", "“Theek do ghante baad, Sach ke Pul ke paas milenge,” Kabir ne kaha, aur", "saaton dost apne-apne khatarnak safar ki taraf badh gaye."]}, {"title": "Jungle ka Darinda aur Pehli Haar", "blocks": ["Team 1 : Vedant aur Reyansh", "Purab ke ghane jungle mein kadam rakhte hi dono chaand ki roshni pedon ki", "unchi chhat ke peeche chhup gayi. Yahan hawa mein ek ajeeb si jungli mehak", "thi, aur mitti naram aur geeli thi.", "Vedant ne apni Prakriti-Samvaad shakti se aas-paas ke pedon ko mehsoos", "kiya. “Chabi seedha aage ek purane khokhle ped ke neeche hai Reyansh, par", "sambhal kar—yahan ke ped dare hue hain. Yahan koi rakhwala rehta hai.”", "Kuch hi door jaane par unhe ek purani jadon ke beech chamakti hui Pehli", "Neeli Chabi dikh gayi. Reyansh khushi se aage badha, par tabhi Vedant ne uska", "kandha pakad kar roka—“Ruk! Zameen kaanp rahi hai!”", "Jhadiyon ke andhere se do angaaron jaisi laal aankhein ubharin. Ek vishal,", "kaale bhediye aur tendue jaisa darinda (Shadow Beast) bahar nikla—jiska jism", "kaale dhuein aur lohe jaisi mazboot maanspeshiyon se bana tha. Uski ek", "dahaad se aas-paas ke pedon ke patte jhad gaye.", "Darinda bijli ki tezi se Reyansh par jhapata. Reyansh ne apni Vajra-Deh", "shakti jagayi aur apne haathon ki neeli dhaal aage kar di. Darinde ke panje", "Reyansh ki baahon se takraye—ek tez chingari nikli, par darinde ka wazan itna", "zyada tha ki Reyansh peeche ki taraf ludhak gaya.", "“Chabi utha Vedant!” Reyansh ne darinde ko roke rakhte hue cheekha.", "Vedant daud kar chabi ki taraf gaya aur usne neeli chabi utha bhi li—par", "jaise hi wo muda, darinde ne apni bhaari poonchh se Vedant ke pairon par waar", "kiya. Vedant hawa mein uchhal kar door ja gira, aur neeli chabi uske haath se", "chhoot kar seedha darinde ki andheri gufa ke andar ek gehri darar mein ja giri!", "Darinda phir se unpar hamla karne ke liye aage badha. Vedant ke maathe se", "khoon beh raha tha aur Reyansh ki saans phool rahi thi. Dushman taakatwar", "tha aur chabi unke haath se nikal chuki thi—ye unki pehli badi haar thi.", "“Peeche hat Reyansh!” Vedant ne mushkil se khade hote hue kaha, aur dono", "ne ek ghane ped ki jadon ke peeche chhup kar khud ko bachaya."]}, {"title": "Prakriti aur Vajra ka Milan", "blocks": ["Team 1 — Doosri Koshish", "Ped ke peeche chhupe hue Reyansh aur Vedant haanf rahe the. Reyansh gusse", "se apni mutthi bheench raha tha. “Main usse seedha ladunga Vedant, tu bas", "gufa mein ja kar chabi nikal!”", "“Nahi Reyansh,” Vedant ne apna haath Reyansh ke kandhe par rakha. “Uski", "chamdi par waar karne ka koi fayda nahi, wo andhere se bana hai. Par jab wo", "dahaadta hai, toh uske gale ke neeche ek neeli nas chamakti hai—wahi uski", "kamzori hai. Humein ladna nahi hai, humein use chakma dena hai.”", "Vedant ne apni aankhein band kin aur apni Prakriti-Samvaad shakti ko", "poori tarah khol diya. Usne jungle ke unche pedon ki latakti hui moti belon", "(vines) aur sukh chuki jadon se madad maangi. Jungle ne apne bete ki pukaar", "sun li.", "Jaise hi darinda unhe soonghte hue ped ke paas aaya, Reyansh khule", "maidan mein aa khada hua aur zameen par zor se pair patka. “Idhar aa!”", "Reyansh dahaada.", "Darinda gusse se bhar kar Reyansh par jhapata. Reyansh ne is baar peeche", "hatne ke bajay apni Vajra-Deh shakti ko poori jaan se lagaya aur darinde ke", "dono agle panjon ko apne haathon se thaam liya. Darinde ke panje Reyansh ke", "kandhon mein gadhne lage, khoon behne laga, par Reyansh ne ek inch bhi", "kadam peeche nahi hataya!", "Usi pal, Vedant ke ishaare par upar ke pedon ki hazaaron moti belon ne ek", "saath neeche gir kar darinde ke charon pairon aur gardan ko kas ke baandh liya.", "Darinda chhatpatane laga, par belon ne use jakad rakha tha.", "Vedant bijli ki tezi se gufa ki darar mein ghusa, apni ungliyon se us Neeli", "Chabi ko bahar nikala, aur wapas dauda. “Reyansh, chhod de!”", "Reyansh ne darinde ko dhakka diya aur dono tezi se jungle ke bahar ki taraf", "bhaag nikle. Peeche darinda belon ko tod kar cheekhta raha, par tab tak dono", "dost jungle ki seema paar kar chuke the.", "Reyansh ne apne zakhm par haath rakha aur muskuraya. “Bina tere is", "jungle ke, main akela kuch nahi tha bhai.”", "Vedant ne chabi ko bag mein rakha. “Aur bina teri himmat ke, main gufa", "tak kabhi nahi pahunch paata.”"]}, {"title": "Kaale Paani ka Rakshas", "blocks": ["Team 2 : Arjun aur Aarav", "Doosri taraf, Neel-Jal Nadi ke pashchimi kinare par khadi Purani Haveli kisi", "bhootiya mahal jaisi dikh rahi thi. Uski aadhi deewarein toot kar nadi ke gehre,", "kaale paani mein doob chuki thin, aur toote hue khambhon par neeli kai", "chamak rahi thi.", "Aarav ne ek purane patthar ke khambhe par haath rakha aur apni Smriti-", "Pathan shakti jagayi. Uski aankhon ke saamne purane drishya ghoomne lage.", "“Arjun, Doosri Sunehri Chabi is haveli ke mukhya tehkhane mein hai—par wo", "tehkhana poori tarah paani ke neeche dooba hua hai.”", "Dono dost tooti hui seedhiyon se utar kar haveli ke andar wale doobe hue", "aangan mein pahunche. Wahan paani kamar tak gehra aur barf jaisa thanda tha,", "aur beech mein ek gol kuaan tha jiske andar se sunehri roshni upar aa rahi thi.", "“Main neeche jaata hoon,” Aarav ne gehri saans lete hue kaha. “Tu upar se", "nazar rakh Arjun.”", "Aarav ne paani mein dubki lagayi. Neel-Jal ki halki roshni mein use kuan", "ke tal par ek patthar ke box mein rakhi Sunehri Chabi dikh gayi. Wo tezi se tair", "kar neeche pahuncha aur jaise hi usne box ka dhakkan khola—kuaan ke", "andhere kone mein do badi-badi peeli aankhein khul gayin!", "Wo  ek  vishal  kaala  jal-rakshas  (Leviathan)  tha—magarmachh  aur", "samundari saanp jaisa bhayanak jeev, jiski peeth par lohe jaise kaante the. Uski", "ek poonchh ke jhatke se paani mein bawandar aa gaya.", "Rakshas ne apna bada sa jabda khola aur Aarav ki taraf jhapata. Aarav ne", "kisi tarah khud ko ek toote khambhe ke peeche dhakela, par rakshas ke nukeele", "daant uske pair ko chheelte hue nikal gaye. Paani mein laal khoon failne laga", "aur Aarav ki saans tootne lagi. Chabi wahi patthar ke box mein chhoot gayi.", "Upar khade Arjun ne paani mein halchal aur khoon dekha toh uske hosh ud", "gaye. “AARAV!” Arjun ne bina soche paani mein haath daala aur apni Urja-", "Sanchar shakti se ek halki neeli lehar chhodi, jisse rakshas ek pal ke liye", "chaunk kar peeche hata.", "Usi pal Arjun ne kood kar Aarav ka collar pakada aur poori taakat se use", "khinch kar upar toote hue chabootre par le aaya. Aarav zameen par gir kar zor-", "zor se khaansne laga, uske pair se khoon beh raha tha aur chabi abhi bhi us", "rakshas ke pehre mein neeche padi thi—ye Team 2 ki pehli badi haar thi."]}, {"title": "Neel-Jal ka Jaal", "blocks": ["Team 2 : Arjun aur Aarav — Doosri Koshish", "Toote hue chabootre par baithe Aarav ke pair se abhi bhi khoon beh raha tha.", "Usne apni shirt ka ek tukda phaad kar zakhm par kas ke baandha aur gehri", "saans li. Paani ke neeche us kaale jal-rakshas ki peeli aankhein ab bhi unhe", "ghoorti hui dikh rahi thin—jaise wo agle shikaar ka intezar kar raha ho.", "“Tu yahan ruk Aarav, main neeche jaata hoon,” Arjun ne apni sleeves upar", "chadhate hue kaha.", "“Pagal mat ban Arjun,” Aarav ne uska haath pakad kar roka. “Uski speed", "paani ke andar humse das guna zyada hai. Seedha jayega toh wo tujhe bhi nahi", "chhodega.”", "Aarav ne apna haath paas ke ek purane, jal-bheegay patthar par rakha aur", "apni Smriti-Pathan shakti ko poori tarah khol diya. Uski aankhon ke saamne", "hazaron saal purani is haveli ki yaadein daudne lagin—jab yahan ke gyani is", "kuan mein bijli jaisi neeli urja store karte the.", "“Arjun! Ye aam paani nahi hai,” Aarav ki aankhein chamak uthin. “Is kuan", "ke charon konon mein purane tambe (copper) aur neel-mani ke khambhe lage", "hain! Ye poora kuaan ek giant battery ki tarah banaya gaya tha!”", "Arjun ne chaunk kar kuan ke charon konon mein dekha. Sachmuch, paani", "ki satah ke theek neeche chaar purane dhatu ke khambhe dikh rahe the, jin par", "kai jami hui thi. Arjun ke chehre par ek chhoti si muskaan aa gayi—ye uski", "duniya thi, machines aur urja ki duniya.", "“Agar main apni Urja-Sanchar shakti se in charon khambhon mein ek saath", "current chhodoon,” Arjun ne hisab lagate hue kaha, “toh paani ke andar ek", "electric cage ban jayega! Par uske liye mujhe rakshas ko kuan ke beechon-", "beech lana hoga.”", "“Wo main karunga,” Aarav ne bina kisi hichkichahat ke kaha.", "“Tere pair mein chot hai bhai!”", "“Chot pair mein hai, himmat mein nahi,” Aarav muskuraya. “Tu bas tayyar", "rehna.”", "Aarav ne ek bhaari patthar uthaya aur paani mein kood pada. Usne jaan-", "boojh kar paani mein zor-zor se haath-pair maare taaki awaaz aur khoon ki", "mehak  se  rakshas  bahar  aaye.  Kuch  hi  seconds  mein  kuan  ke  tal  se  ek", "bhayanak lehrein uthin—Leviathan bijli ki tezi se Aarav ki taraf badha!", "“ABHI ARJUN!” Aarav ne cheekh kar khud ko ek toote khambhe ke upar", "khinch liya.", "Usi pal Arjun ne apni dono hatheliyan kuan ke kinare wale dhatu ke", "khambhon par rakhin aur apni Urja-Sanchar shakti ki poori taakat jhonk di.", "Neeli bijli ki tez kiranon ne charon khambhon ko aapas mein jod diya—paani", "ke andar ek chamakta hua neela jaal ban gaya!", "Rakshas us jaal ke beech mein phans gaya. Bijli ke jhatkon se wo tadap", "utha, uski dahaad se haveli ki deewarein kaanp gayin, par wo us jaal ko tod", "nahi paya.", "Arjun ne haanfte hue kaha, “Ye jaal sirf bees second tikega Aarav! Jaldi", "kar!”", "Aarav ne ek lambi saans li, paani mein dubki lagayi, aur bijli ke jaal ke", "kinare se hote hue seedha tal par pahunche patthar ke box se Doosri Sunehri", "Chabi nikal li. Jaise hi wo upar aaya, jaal toot gaya aur rakshas andhere mein", "bhaag nikla.", "Arjun ne Aarav ko upar khincha aur dono dost zameen par let kar zor-zor se", "hasne lage. Aarav ne sunehri chabi ko upar uthaya—“Doosri chabi bhi hamari", "hui bhai!”"]}, {"title": "Zehreeli Gufa aur Patthar ka Sarp", "blocks": ["Team 3 : Kabir, Ananya aur Meera", "Dakshin-poorab ki Andheri Gufa mein kadam rakhte hi aisa laga jaise wo kisi", "vishal rakshas ke pet mein utar gaye hon. Yahan dono chaand ki roshni ka ek", "katra bhi nahi tha—sirf ghupp andhera aur deewaron se tapakte paani ki thandi", "boondein thin.", "Kabir ne apni Drishti shakti jagayi. Uski aankhon ki sunehri chamak ne", "andhere ko cheer diya aur gufa ke andar ka raasta saaf dikhne laga. “Mere", "peeche aao, aur deewaron ko mat chhoona—unpar neeli kai jami hai jo zehreeli", "ho sakti hai,” Kabir ne dheere se kaha.", "Gufa ke gehre hisse mein pahunchte hi hawa mein ek teekhi, kadwi mehak", "ghulne lagi. Meera ne apni Antar-Drishti shakti se aage dekha aur ruk gayi.", "“Kabir, aage ek bada gol kamra hai... aur uske beech mein kuch bahut bada", "kundali maar kar soya hua hai.”", "Teeno dabe paanv aage badhe. Gufa ke beech mein ek unche chabootre par", "Teesri Laal Chabi chamak rahi thi—aur us chabootre ke charon taraf lipat kar", "soya tha ek vishal Patthar ka Sarp (Stone Serpent), jiske jism par kaali dararein", "aur peeli aankhein thin.", "“Ye so raha hai,” Ananya ne bahut dheere se fusfusate hue kaha. “Agar hum", "bina awaaz kiye chabi utha lein toh—”", "“Nahi, main jaunga,” Kabir ne dheere se kaha. “Tum dono yahin raho. Agar", "kuch hua, toh tum peeche bhaag sakti ho.”", "Kabir ne apni saans roki aur dabe paanv chabootre ki taraf badha. Ek", "kadam... do kadam... wo sarp ki kundali ko paar kar chuka tha. Uska haath", "Laal Chabi ke bilkul paas pahunch gaya tha—par tabhi uske jute ke neeche ek", "chhota sa sukha patthar toot gaya. Karrak!", "Patthar ke sarp ki peeli, bejaan aankhein ek jhatke se khul gayin!", "Sarp ne ek bhayanak phunkar maari aur bijli ki tezi se apna sar ghumaya.", "Chabi uthane se pehle hi sarp ne apne muh se neeli zehreeli gas ka ek ghana", "gubbar seedha Kabir ke chehre par chhod diya.", "Kabir ka dum ghutne laga. Uski aankhon ke saamne andhera chha gaya,", "pair ladkhadaye, aur wo ghutno ke bal zameen par gir pada. Uske haath se laal", "chabi kuch hi inch door reh gayi—ye unki pehli badi haar thi.", "“KABIR!” Ananya cheekh kar uski taraf daudi.", "Sarp ne doosra hamla karne ke liye apna vishal sar upar uthaya. Par tabhi", "Meera ne apni Antar-Drishti shakti ko poori tarah khol diya. Usne sarp ke", "patthar ke shareer ke aar-paar dekha—sarp ke andar koi aankhon ki nas nahi", "thi, sirf kaanon aur chamdi mein garmi mehsoos karne wali urja chamak rahi", "thi!", "“Ananya, ruk ja! Koi awaaz mat kar!” Meera ne bahut dheere par saaf", "awaaz mein kaha. “Ye sarp andha hai! Ye dekh nahi sakta—ye sirf awaaz aur", "tez saans ki garmi se hamla karta hai! Saans dheemi kar le!”", "Ananya turant ruk gayi. Sarp hawa mein apna sar ghumate hue unki aahat", "dhoondh raha tha, par jab charon taraf sannata chha gaya, toh sarp thoda ruk", "gaya.", "Ananya ne apni saans bilkul dheemi ki aur bina ek bhi aahat kiye ghutno ke", "bal rengte hue Kabir ke paas pahunchi. Kabir behosh ho raha tha, uske honth", "neele padne lage the. Ananya ki aankhon mein aansu the, par uske haath ekdum", "sthir the—bachpan ka wo vaada aaj phir uske saamne tha.", "Usne apni dono hatheliyan Kabir ke maathe aur seene par rakhin aur apni", "Prana-Sparsh  shakti  jagayi.  Uske  haathon  se  ek  thandi,  hari-neeli  roshni", "nikalkar Kabir ke shareer mein utarne lagi. Kuch hi seconds mein Kabir ke", "andar ka neela zeher dhuein ki tarah bahar nikal gaya, aur Kabir ne ek lambi", "saans lekar aankhein khol din.", "Ananya ne uske honthon par ungli rakh kar chup rehne ka ishara kiya.", "Kabir samajh gaya. Usne bina awaaz kiye paas pada ek bhaari patthar", "uthaya, Meera ki taraf dekha, aur patthar ko gufa ki doosri taraf wali deewar", "par poori taakat se phenka.", "DHAM!", "Aahat sunte hi patthar ka sarp bijli ki tezi se us deewar ki taraf jhapata aur", "apna sar patthar se de maara. Usi khamosh pal mein Kabir aur Meera aage", "badhe, chabootre se Teesri Laal Chabi uthayi, aur teeno bina ek bhi shabd bole,", "saans roke gufa ke bahar ki taraf nikal aaye.", "Bahar ki thandi hawa mein aate hi Kabir zameen par baith gaya aur Ananya", "aur Meera ko dekha.", "“Tum dono ke bina...” Kabir ki awaaz bhar aayi, “main aaj wapas nahi aa", "paata.”", "Meera halke se muskurayi, “Hum saat hain Kabir. Akela koi nahi hai.”"]}, {"title": "Sach ka Pul aur Saye ka Chehra", "blocks": ["Pahad ke daaman mein jahan Neel-Jal Nadi do hisson mein bat’ti thi, wahan", "teeno teams ek doosre ke saamne aakar ruk gayin. Ek pal ke liye kisi ke munh", "se koi shabd nahi nikla—bas saaton ne ek doosre ke thake hue, dhul se bhare", "aur zakhmi chehron ko dekha, aur phir bina kuch kahe ek saath daud kar ek", "doosre se lipat gaye.", "Reyansh ke kandhe par jungle ke darinde ke panjon ke nishan the, Aarav ke", "kapde bheege hue aur pair par patti bandhi thi, aur Kabir ke chehre par gufa ke", "zeher ki thakan abhi bhi saaf dikh rahi thi—par unke haathon mein teeno", "chabiyan (Neeli, Sunehri, aur Laal) kisi sitare ki tarah chamak rahi thin.", "“Sab theek hain na?” Kabir ne sabse pehle sabke chehre dekhe.", "“Jab tak hum saat hain, koi kaise bura ho sakta hai bhai,” Reyansh ne", "muskurate hue kaha, aur Ananya ne turant aage badh kar Reyansh aur Aarav ke", "zakhmon par apni Prana-Sparsh shakti se hari-neeli roshni pheri, jisse unka", "dard pal bhar mein shaant ho gaya.", "Par unke paas abhi bhi sirf 25 minutes bache the. Upar kaale pahad ki", "choti par Hriday-Stambh ki roshni ab lagbhag bujhne ko thi—kisi aakhri saans", "lete insaan ki dhadkan ki tarah.", "Pahad ki choti tak jaane ka sirf ek hi raasta tha—Neel-Jal Nadi ki ek behad", "gehri aur andheri khaai ke upar bana patthar ka ek purana, bina rail-patthar", "wala pul: Sach ka Pul (The Bridge of Truth). Pul ke beechon-beech ek neeli", "mashal jal rahi thi, aur uske pattharon par purani bhasha mein kuch likha tha.", "Aarav ne aage badh kar padha: “Is pul par koi bojh ya jhooth nahi chal", "sakta. Jo apna sabse bada dar aur sach maan lega, wahi is paar jayega.”", "Jaise hi saaton ne pul par pehla kadam rakha, unke pairon ke neeche ke", "patthar gayab hone lage! Sirf ek patli si neeli roshni ki lakir bachi thi.", "“Ek-ek karke, aur poori sachchai ke saath!” Kabir ne kaha.", "Sabse pehle Kabir aage badha. Usne aankhein band kin aur unchi awaaz", "mein kaha, “Mujhe har waqt sabse zyada dar is baat se lagta hai ki kahin meri", "kisi galti se mere doston ko koi nuksan na ho jaye... main bhi thak jata hoon,", "mujhe bhi dar lagta hai!” Jaise hi usne ye maana, uske pairon ke neeche ek", "mazboot patthar ban gaya.", "Phir Reyansh ne kaha, “Mujhe apni taakat par ghamand nahi, khauf hota", "hai—ki kahin mere gusse se kisi apne ko chot na lag jaye!” Patthar phir ban", "gaya.", "Vedant bola, “Main bandishon se nahi, akele reh jane se bhaagta hoon!”", "Arjun ki awaaz kaanpi, “Mujhe machines isliye pasand hain kyunki main", "insaanon ke kho jane se darta hoon!”", "Aarav ne kaha, “Main kitaabon mein isliye chhupta hoon kyunki mujhe", "lagta hai main kisi ke kaabil nahi hoon!”", "Ananya ki aankhon mein aansu aa gaye, “Meri hasi ke peeche aaj bhi apni", "chhoti behen ko na bacha pane ka dard chhupa hai!”", "Aur aakhir mein Meera boli, “Mujhe doosron ka dard dikhta hai, par main", "apna dard kisi se kehne se darti hoon!”", "Saaton ke sach bolte hi poora Sach ka Pul sunehri aur neeli roshni se", "chamak utha, aur wo daud kar pahad ki choti par Hriday-Stambh ke vishal", "darwaze ke saamne pahunch gaye.", "Par tabhi, Stambh ke peeche ke gehre andhere se ek thandi, bhaari awaaz", "goonji—", "“Kitna khoobsurat natak hai... dosti, bharosa, sachchai! Bilkul waisa hi jaisa", "25 saal pehle un chhah logon ne kiya tha!”", "Andhere se ek lamba, kaale choge mein lipta saya bahar aaya. Jab usne", "apne chehre se kapda hataya, toh saaton sann reh gaye—uska aadha chehra kisi", "insaan jaisa tha, aur aadha kaale patthar aur neeli dararon se bana tha. Uski", "25", "aankhon mein \n saal ki tanhai aur dard jal raha tha.", "“Kaun ho tum?” Kabir ne aage badh kar pucha.", "“Mera naam Dev hai,” usne kadwi hasi ke saath kaha. “Wahi saatva dost,", "jise tumhare college ke un chhah kayaron ne yahan marne ke liye chhod diya", "tha! \n saal se main is murda duniya ke andhere mein ghut raha hoon.", "25", "Maine hi wo kitaab library mein bheji thi taaki koi naya aaye, ye darwaza", "khole, aur main bahar nikal kar un sabse badla le sakoon!”", "Dev ne apna haath uthaya aur kaale dhuein ki ek tez lehar unpar chhodi.", "Reyansh aur Kabir ne aage badh kar dhaal banayi, par Dev ki shakti is duniya", "ke andhere se judi thi—usne saaton ko peeche dhakel diya aur teeno chabiyan", "chheenne ke liye aage badha!"]}, {"title": "Hriday-Stambh aur Mukti", "blocks": ["Hriday-Stambh ke mukhya darwaze ke paas bhayanak takraar shuru ho gayi.", "Dev ke charon taraf kaala dhuaan aur patthar ke tukde ghoom rahe the. “Ye", "chabiyan  mujhe  do!  Main  is  duniya  ko  tabah  karke  bahar  jaunga!”  Dev", "cheekha.", "“Nahi Dev!” Kabir ne zameen se uthte hue kaha. “Unhone tumhare saath", "galat kiya, par is poori duniya ko saza dekar tumhara dard kam nahi hoga!”", "Dev ne ek bhayanak waar kiya, par is baar saaton alag-alag nahi lade.", "Reyansh ne apni Vajra-Deh se pehla jhatka roka; Vedant ne pahad ki jadon se", "Dev ke pairon ko baandha; Arjun ne Neel-Jal ki urja se ek suraksha ghera", "banaya; aur Meera ne Dev ki aankhon mein dekh kar uske andar chhupe 25", "saal purane masoom ladke ko dekh liya.", "“Wo abhi bhi wahi dara hua ladka hai jo sirf akela reh gaya tha,” Meera ne", "Kabir se kaha.", "Kabir ne sabko ishara kiya—“Chabiyan lagao!”", "Vedant ne Neeli Chabi, Aarav ne Sunehri Chabi, aur Kabir ne Laal Chabi", "Hriday-Stambh ke darwaze ke teen khanchon mein daal di. Ek zor ki goonj ke", "saath Stambh ka darwaza khul gaya—andar ek vishal, bujha hua crystal rakha", "tha jismein 25 saal purani wahi kaali darar padi thi.", "Dev unhe rokne ke liye jhapata, par saaton ne ek doosre ka haath pakad kar", "us crystal ko chhoo liya! Kabir ka sankalp, Vedant ki prakriti, Arjun ki urja,", "Reyansh ki himmat, Aarav ki smriti, Ananya ka prana-sparsh, aur Meera ki", "drishti—saaton shaktiyan ek saath mil kar ek shuddh sunehri-neeli roshni ban", "gayin!", "Crystal ki kaali darar bharne lagi. Ek aisi roshni phooti jisse poora Prana-", "Lok phir se jaag utha. Aasmaan ke dono chaand poori chamak se roshan ho", "gaye, sukhe pedon par sunehre patte uge aaye, aur Neel-Jal Nadi phir se", "sangeet ki tarah behne lagi.", "Us shuddh roshni ke chhoote hi Dev ke jism se kaala patthar aur andhera", "pighal kar gayab ho gaya. Wo ghutno ke bal gir pada, uski aankhon se 25 saal", "baad aansu beh nikle. “Mujhe... maaf kar dena,” Dev ne dheere se kaha.", "Ananya aage badhi aur uske kandhe par haath rakha. Dev ne apni jeb se ek", "purana, toota hua ghadi ka dial nikala aur Kabir ko diya. “Bahar library ke paas", "jo chai ki dukaan chalata hai... Raghav... wahi mera sabse achha dost tha, jo 25", "saal se mera intezar kar raha tha. Use ye de dena, aur kehna ki Dev ne use maaf", "kar diya.”", "Muskurate hue Dev ka shareer sunehri roshni ke kanon mein badal kar", "Prana-Lok ki hawa mein hamesha ke liye azaad ho gaya.", "Pahad ke neeche wapsi ka Kaala Darwaza khul chuka tha. Saaton ne ek", "aakhri baar is khoobsurat, zinda ho chuki duniya ko dekha, ek doosre ka haath", "pakda, aur darwaze ke paar kadam rakh diya."]}, {"title": "Wahi Purani Subah... aur Aathva Locket", "blocks": ["Library ke peeche wali eent wali deewar ke paas jab saaton bahar nikle, toh", "unki ghadiyon mein abhi bhi Ravivaar ki shaam ke theek saath baj kar ek", "minute hue the—jaise wo sirf ek pal ke liye gayab hue hon. Par unke chehron", "ki thakan aur kapdon par lagi Prana-Lok ki mitti gawah thi ki wo kya jeet kar", "aaye hain.", "Saaton seedha chai ki dukaan par gaye. Raghav bhaiya bartan saaf kar rahe", "the. Kabir chup-chaap counter ke paas gaya aur wo purana ghadi ka dial table", "par rakh diya.", "Raghav bhaiya ke haath kaanp gaye. Unhone us dial ko uthaya, aankhon se", "lagaya, aur unki aankhon se khamosh aansu beh nikle. Unhone saaton ki taraf", "dekha, haath jode, aur bas itna kaha—“Aaj 25 saal baad meri neend poori", "hogi.” Us raat ki chai mein ek ajeeb si mithaas thi.", "Agle din Somvaar ki subah college bilkul waisa hi tha—wahi classes, wahi", "shor, wahi canteen. Kisi ko bhi is baat ki bhanak tak nahi thi ki unke beech", "baithe ye saat mamooli dikhne wale dost ek poori duniya ko maut ke munh se", "bacha kar laaye hain. Kabir ab thoda zyada muskurata tha, Vedant ab khidki se", "bahar dekh kar udaas nahi hota tha, aur Ananya ki hasi ab sachmuch befikr thi.", "Hafte bhar baad, Shukravaar ki shaam jab saaton apni roz ki tarah chai ki", "dukaan par baithe hasi-mazaak kar rahe the, tabhi college gate se ek naya", "student andar aaya. Uska naam  Ayaan tha—kandhe par ek purana bag aur", "aankhon mein ek ajeeb si chamak.", "Jaise hi wo un saaton ke paas se guzra, hawa ke ek jhonke se uski shirt ka", "collar thoda khula—aur uske gale mein latak raha ek chandi ka locket chamak", "utha. Us locket ke beech mein wahi saat gole bane hue the... aur unke theek", "neeche ek aathva chhota gola ubhar raha tha.", "Ayaan ek pal ke liye ruka, un saaton ki taraf dekh kar halke se muskuraya,", "aur library ki taraf badh gaya.", "Meera ka chai ka cup haath mein hi ruk gaya. Usne Kabir ki taraf dekha—", "aur dono samajh gaye ki Prana-Lok ki kahani abhi khatam nahi hui hai... ye toh", "bas shuruaat thi.", "“Kuch darwaze band hone ke liye nahi, balki nayi kahaniyan", "shuru karne ke liye khulte hain.”", "— SAMAPT (BOOK 1) —", "Prana-Lok ki Gatha • To Be Continued in Book 2..."]}];let current=0,font=19;const $=id=>document.getElementById(id);function home(){ $('home').hidden=false;$('reader').hidden=true;window.scrollTo(0,0)}function read(i){current=i;$('home').hidden=true;$('reader').hidden=false;$('num').textContent=i===12?'EPILOGUE':'CHAPTER '+(i+1);$('heading').textContent=data[i].title;$('story').replaceChildren();data[i].blocks.forEach(b=>{let p=document.createElement('p');p.textContent=b;$('story').appendChild(p)});$('chapters').value=i;$('prev').disabled=i===0;$('next').disabled=i===12;$('story').style.fontSize=font+'px';window.scrollTo(0,0)}function size(n){font=Math.min(29,Math.max(15,font+n));$('story').style.fontSize=font+'px'}data.forEach((c,i)=>{let li=document.createElement('li'),a=document.createElement('a');a.href='#chapter-'+(i+1);a.textContent=c.title;a.onclick=e=>{e.preventDefault();read(i)};li.appendChild(a);$('toc').appendChild(li);let o=document.createElement('option');o.value=i;o.textContent=(i===12?'Epilogue':('Chapter '+(i+1)))+' · '+c.title;$('chapters').appendChild(o)});$('chapters').onchange=e=>read(Number(e.target.value));$('prev').onclick=()=>read(current-1);$('next').onclick=()=>read(current+1);$('theme').onclick=()=>document.body.classList.toggle('light');</script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRANA-LOK | The Official Book Universe by Keshav Mishra</title>
+    <style>
+        :root {
+            --bg-dark: #090a0f;
+            --bg-secondary: #11141d;
+            --bg-card: #181d2b;
+            --accent-gold: #f5a623;
+            --accent-cyan: #66fcf1;
+            --text-main: #cbd5e1;
+            --text-white: #ffffff;
+            --border-color: #283147;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Upcoming Release Top Strip */
+        .promo-banner {
+            background: linear-gradient(90deg, #181d2b, #2b193d, #181d2b);
+            border-bottom: 1px solid var(--accent-gold);
+            color: var(--text-white);
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+        }
+        .promo-banner span {
+            background-color: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(9, 10, 15, 0.95);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--text-white);
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 105px 10% 85px;
+            background: radial-gradient(circle at center, #1b2336 0%, #090a0f 78%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-tag {
+            color: var(--accent-cyan);
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            color: var(--text-white);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+        .hero h2 {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 22px;
+        }
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 32px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background-color: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+            margin: 6px;
+        }
+        .btn:hover {
+            background-color: #ffb83d;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .btn-outline:hover {
+            background: var(--accent-cyan);
+            color: #000;
+        }
+
+        /* Reader Share Bar */
+        .share-bar {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .share-label {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-right: 5px;
+        }
+        .share-btn {
+            background: #181d2b;
+            color: var(--text-white);
+            border: 1px solid var(--border-color);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .share-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* General Sections */
+        section {
+            padding: 75px 7%;
+        }
+        .alt-bg {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--text-white);
+            margin-bottom: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        /* World Description */
+        .world-box {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-gold);
+        }
+        .world-box h3 {
+            color: var(--accent-cyan);
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+        .world-box p {
+            margin-bottom: 16px;
+            font-size: 1.06rem;
+        }
+
+        /* 4 Books Grid (Unrevealed Slots) */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .book-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .book-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-cyan);
+        }
+        .book-cover {
+            height: 220px;
+            background: linear-gradient(155deg, #0d111a, #212b42);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            margin-bottom: 18px;
+            border: 1px dashed #3d4d70;
+            position: relative;
+        }
+        .book-num {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--accent-cyan);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: bold;
+        }
+        .mystery-symbol {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+        .book-cover small {
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+        .status-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            background: rgba(245, 166, 35, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+        }
+        .book-card h3 {
+            color: var(--text-white);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        .book-card p {
+            font-size: 0.94rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+        .btn-locked {
+            text-align: center;
+            background: #22293b;
+            color: #8a99b8;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #323c54;
+            cursor: not-allowed;
+        }
+
+        /* Upcoming Release Banner */
+        .upcoming-spotlight {
+            background: linear-gradient(135deg, #181d2b 0%, #2a163d 100%);
+            border: 1px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .spotlight-badge {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .upcoming-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
