@@ -240,38 +240,123 @@
       <a href="#universe" class="btn btn-dark">Discover The Universe</a>
     </div>
   </div>
+<section id="upcoming">
+  <style>
+    @keyframes bannerGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.28); border-color: rgba(212, 175, 55, 0.7); }
+    }
+    @keyframes posterFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .pro-banner {
+      background: linear-gradient(135deg, #131a2c 0%, #0a0e17 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      animation: bannerGlow 4s infinite ease-in-out;
+    }
+    .banner-poster-wrap {
+      width: 150px;
+      height: 215px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      position: relative;
+      margin: 0 auto;
+      animation: posterFloat 4s infinite ease-in-out;
+      background: #07090f;
+    }
+    .countdown-boxes {
+      display: flex;
+      gap: 10px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+    .cd-box {
+      background: rgba(7, 9, 15, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 64px;
+      text-align: center;
+    }
+    .cd-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #d4af37;
+      line-height: 1.1;
+    }
+    .cd-box small {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
 
-  <section id="upcoming">
-    <div class="announcement-box">
-      <div>
-        <span class="tag-cyan">✦ Official Release Announcement</span>
-        <h2>Book 2 — Coming Soon</h2>
-        <p>
-          The journey continues as the next chapter of PRANA-LOK prepares to unfold. 
-  New emotions, hidden truths, and the official title remain locked until February 2.
-        </p>
+  <div class="pro-banner">
+    <!-- Left Content -->
+    <div style="flex: 1 1 320px;">
+      <span id="banner-tag" class="tag-cyan">✦ Official Release Announcement</span>
+      <h2 id="banner-heading" style="font-size: 1.9rem; color: #d4af37; margin: 6px 0 10px;">Book 2 – Coming Soon</h2>
+      <p id="banner-desc" style="color: #cbd5e1; line-height: 1.6; font-size: 0.95rem;">
+        The journey continues as the next chapter of PRANA-LOK prepares to unfold. New emotions, hidden truths, and the official title remain locked until February 2.
+      </p>
+
+      <!-- Live 4-Box Countdown -->
+      <div id="banner-countdown" class="countdown-boxes">
+        <div class="cd-box"><span id="cd-days">00</span><small>Days</small></div>
+        <div class="cd-box"><span id="cd-hours">00</span><small>Hours</small></div>
+        <div class="cd-box"><span id="cd-mins">00</span><small>Mins</small></div>
+        <div class="cd-box"><span id="cd-secs">00</span><small>Secs</small></div>
       </div>
-      <div class="meta-grid">
+
+      <!-- Meta Grid -->
+      <div class="meta-grid" style="margin-top: 12px;">
         <div class="meta-item">
           <span>Book Title</span>
-          <strong>Coming Soon</strong>
+          <strong id="banner-title">Coming Soon</strong>
         </div>
         <div class="meta-item">
           <span>Expected Release</span>
-          <strong>February 2</strong>
+          <strong id="banner-date">February 2, 8:00 AM</strong>
         </div>
         <div class="meta-item">
           <span>Genre</span>
-          <strong>Romance / Mystery / Thriller / Fantasy</strong>
+          <strong id="banner-genre">Romance / Mystery / Thriller / Fantasy</strong>
         </div>
         <div class="meta-item">
           <span>Author</span>
-          <strong>Keshav</strong>
+          <strong>Keshav Mishra</strong>
         </div>
       </div>
     </div>
-  </section>
 
+    <!-- Right Poster Preview -->
+    <div style="flex: 0 0 auto; text-align: center; margin: 0 auto;">
+      <div class="banner-poster-wrap">
+        <img id="banner-poster" src="IMG_20261229_190550.jpg" alt="Upcoming Book Poster" style="width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(0.6); transform: scale(1.1); transition: 0.6s;">
+        <div id="banner-lock-overlay" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); color: #d4af37; padding: 10px;">
+          <span style="font-size: 1.6rem;">🔒</span>
+          <small style="font-size: 0.7rem; margin-top: 4px; font-weight: bold;">Reveals 3 Days Prior</small>
+        </div>
+      </div>
+      <a href="#books" style="display: inline-block; margin-top: 14px; background: #d4af37; color: #000; font-weight: bold; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-size: 0.85rem;">
+        View in 4-Book Vault ↓
+      </a>
+    </div>
+  </div>
+</section>
+  
   <!-- PRANA-LOK SERIES SECTION -->
 <section id="books" class="series-section" style="padding: 60px 20px; max-width: 1100px; margin: auto;">
   <h2 style="text-align: center; font-size: 2rem; margin-bottom: 10px; color: #fff;">The Prana-Lok Chronicles</h2>
@@ -509,6 +594,102 @@ function updatePranaLokSchedule() {
 
 updatePranaLokSchedule();
 setInterval(updatePranaLokSchedule, 1000);
+const bannerBooks = [
+  {
+    bookNum: "Book 2",
+    title: "The Eighth Circle of Shadows",
+    cover: "IMG_20261229_190550.jpg",
+    dateText: "February 2, 8:00 AM",
+    genre: "Romance / Mystery / Thriller / Fantasy",
+    descLocked: "The journey continues as the next chapter of PRANA-LOK prepares to unfold. New emotions, hidden truths, and the official title remain locked until February 2.",
+    descRevealed: "The poster and title are now revealed! Seven circles opened the door—the eighth was never meant to wake. Unlocks February 2 at 8:00 AM.",
+    releaseDate: "2027-02-02T08:00:00+05:30"
+  },
+  {
+    bookNum: "Book 3",
+    title: "The Three Hidden Thresholds",
+    cover: "IMG_20261229_190619.jpg",
+    dateText: "March 4, 8:00 AM",
+    genre: "Supernatural Mystery / Adventure / Fantasy",
+    descLocked: "One door was closed, three were waiting to be found. The third chapter of PRANA-LOK remains sealed until March 4.",
+    descRevealed: "The poster and title are revealed! From the Himalayas to the Thar Desert, the race for the three ancient relics begins on March 4 at 8:00 AM.",
+    releaseDate: "2027-03-04T08:00:00+05:30"
+  },
+  {
+    bookNum: "Book 4 • Finale",
+    title: "UDGAM: The Origin of Prana-Lok",
+    cover: "IMG_20261229_190657.jpg",
+    dateText: "April 10, 8:00 AM",
+    genre: "Epic Fantasy / Mystery / Grand Finale",
+    descLocked: "Every door has a beginning. The ultimate truth of PRANA-LOK rests behind the final threshold until April 10.",
+    descRevealed: "The final poster is revealed! Witness the origin of the two-moon realm in the grand finale, unlocking April 10 at 8:00 AM.",
+    releaseDate: "2027-04-10T08:00:00+05:30"
+  }
+];
+
+function updateAnnouncementBanner() {
+  const now = new Date().getTime();
+  const threeDays = 3 * 24 * 60 * 60 * 1000;
+
+  const tagEl = document.getElementById("banner-tag");
+  const headingEl = document.getElementById("banner-heading");
+  const descEl = document.getElementById("banner-desc");
+  const titleEl = document.getElementById("banner-title");
+  const dateEl = document.getElementById("banner-date");
+  const genreEl = document.getElementById("banner-genre");
+  const posterEl = document.getElementById("banner-poster");
+  const overlayEl = document.getElementById("banner-lock-overlay");
+  const cdWrap = document.getElementById("banner-countdown");
+
+  if (!headingEl) return;
+
+  const nextBook = bannerBooks.find(b => now < new Date(b.releaseDate).getTime());
+
+  if (nextBook) {
+    const releaseTime = new Date(nextBook.releaseDate).getTime();
+    const isRevealed = now >= (releaseTime - threeDays);
+
+    tagEl.innerText = isRevealed ? "✦ Poster & Title Revealed" : "✦ Official Release Announcement";
+    headingEl.innerText = isRevealed ? `${nextBook.bookNum} – Releasing ${nextBook.dateText}` : `${nextBook.bookNum} – Coming Soon`;
+    descEl.innerText = isRevealed ? nextBook.descRevealed : nextBook.descLocked;
+    titleEl.innerText = isRevealed ? nextBook.title : "Coming Soon";
+    dateEl.innerText = nextBook.dateText;
+    genreEl.innerText = nextBook.genre;
+    posterEl.src = nextBook.cover;
+
+    if (isRevealed) {
+      posterEl.style.filter = "none";
+      posterEl.style.transform = "scale(1)";
+      if (overlayEl) overlayEl.style.display = "none";
+    } else {
+      posterEl.style.filter = "blur(14px) brightness(0.6)";
+      posterEl.style.transform = "scale(1.1)";
+      if (overlayEl) overlayEl.style.display = "flex";
+    }
+
+    const diff = releaseTime - now;
+    document.getElementById("cd-days").innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+    document.getElementById("cd-hours").innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    document.getElementById("cd-mins").innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+    document.getElementById("cd-secs").innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+  } else {
+    tagEl.innerText = "✦ Complete Universe Unlocked";
+    headingEl.innerText = "All 4 Books – Available Now!";
+    descEl.innerText = "The entire PRANA-LOK saga is now unlocked. Explore and download all four books from the vault below.";
+    titleEl.innerText = "Complete 4-Book Saga";
+    dateEl.innerText = "Unlocked";
+    genreEl.innerText = "Romance / Mystery / Thriller / Fantasy";
+    posterEl.src = "cover.png";
+    posterEl.style.filter = "none";
+    if (overlayEl) overlayEl.style.display = "none";
+    if (cdWrap) cdWrap.style.display = "none";
+  }
+}
+
+updateAnnouncementBanner();
+setInterval(updateAnnouncementBanner, 1000);
+
+   
 </script>
  
 
