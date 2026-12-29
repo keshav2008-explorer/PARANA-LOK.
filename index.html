@@ -387,24 +387,26 @@
     document.getElementById("review-form").reset();
   }
 </script>
-/* Floating Animation */
-@keyframes floatBanner {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px); /* Banner 12px upar uthega */
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
 
-/* Banner ki class mein yeh line jodein */
-.hero-banner {
-  animation: floatBanner 4s ease-in-out infinite;
-}
+<style>
+  /* Floating Animation */
+  @keyframes floatBanner {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
 
+  .hero-banner {
+    animation: floatBanner 4s ease-in-out infinite;
+  }
+</style>
+  
 
 </body>
 </html>
